@@ -1,26 +1,173 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+
+  /* Container utilities */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Button base styles */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-heading font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white shadow-medium hover:bg-accent-600 hover:shadow-accent hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border-2 border-secondary text-secondary hover:bg-secondary hover:text-white;
+  }
+
+  .btn-outline {
+    @apply bg-transparent border-2 border-primary-300 text-primary-700 hover:bg-primary-50;
+  }
+
+  .btn-large {
+    @apply px-8 py-4 text-lg;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl shadow-soft p-6 transition-all duration-300 hover:shadow-large;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-2;
+  }
+
+  /* Section spacing */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-gray {
+    @apply bg-primary-50;
+  }
+
+  /* Headings */
+  .heading-xl {
+    @apply text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-secondary-900 leading-tight;
+  }
+
+  .heading-lg {
+    @apply text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-secondary-900 leading-tight;
+  }
+
+  .heading-md {
+    @apply text-2xl md:text-3xl font-heading font-bold text-secondary-900;
+  }
+
+  .heading-sm {
+    @apply text-xl md:text-2xl font-heading font-semibold text-secondary-900;
+  }
+
+  /* Text utilities */
+  .text-muted {
+    @apply text-primary-600;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-secondary-600 to-accent-500 bg-clip-text text-transparent;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border-2 border-primary-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-all;
+  }
+
+  .textarea {
+    @apply input min-h-[120px] resize-vertical;
+  }
+
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  .label {
+    @apply block text-sm font-semibold text-secondary-800 mb-2;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+  }
+
+  .badge-accent {
+    @apply bg-accent text-white;
+  }
+
+  .badge-success {
+    @apply bg-green-500 text-white;
+  }
+
+  .badge-secondary {
+    @apply bg-secondary text-white;
+  }
+
+  /* Overlays */
+  .overlay {
+    @apply absolute inset-0 bg-gradient-to-br from-secondary-900/80 to-primary-800/70;
+  }
+
+  .overlay-dark {
+    @apply absolute inset-0 bg-black/50;
+  }
+}
+
+@layer utilities {
+
+  /* Glassmorphism */
+  .glass {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20;
+  }
+
+  /* Gradients */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-secondary-600 to-secondary-800;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600;
+  }
+
+  .gradient-hero {
+    @apply bg-gradient-to-br from-secondary-900 via-secondary-800 to-primary-700;
+  }
+
+  /* Z-index utilities */
+  .z-navbar {
+    z-index: 50;
+  }
+
+  .z-modal {
+    z-index: 100;
+  }
+
+  .z-tooltip {
+    z-index: 200;
+  }
 }
